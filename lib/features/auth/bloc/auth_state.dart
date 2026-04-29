@@ -13,8 +13,15 @@ class AuthAuthenticated extends AuthState {
   final String userEmail;
   AuthAuthenticated(this.userEmail);
 
+  void debug(){
+    print('--------UserMail------$userEmail');
+  }
+
+
   @override
   List<Object?> get props => [userEmail];
+
+
 }
 
 class AuthUnauthenticated extends AuthState {}

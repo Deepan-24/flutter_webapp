@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:animate_do/animate_do.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:my_web_app/features/games/presentation/pages/memory_match_page.dart';
+import '../../../auth/bloc/auth_bloc.dart';
+import '../../../auth/bloc/auth_event.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../../bloc/dashboard_state.dart';
+import '../widgets/sidebar_widget.dart';
+import '../widgets/statu_card.dart';
 
 
 class DashboardPage extends StatelessWidget {
@@ -16,35 +22,43 @@ class DashboardPage extends StatelessWidget {
           // Sidebar
           if (MediaQuery.of(context).size.width > 900)
             Container(
-              width: 280,
+              width: 280.w,
               color: const Color(0xFF1E1E2D),
               child: Column(
                 children: [
-                  const Padding(
+                   Padding(
                     padding: EdgeInsets.all(32.0),
                     child: Row(
                       children: [
-                        Icon(Icons.rocket_launch, color: Color(0xFF6366F1)),
-                        SizedBox(width: 12),
+                        Icon(Icons.rocket_launch, color: Color(0xFF6366F1), size: 24.sp),
+                        SizedBox(width: 12.w),
                         Text(
-                          'NEAT APP',
+                          'PLAY  yER',
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 20,
+                            fontSize: 20.sp,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 32),
-                  _SidebarItem(icon: Icons.dashboard, label: 'Dashboard', isActive: true),
-                  _SidebarItem(icon: Icons.analytics, label: 'Analytics'),
-                  _SidebarItem(icon: Icons.people, label: 'Users'),
-                  _SidebarItem(icon: Icons.settings, label: 'Settings'),
+                   SizedBox(height: 32.h),
+                   SidebarItem(icon: Icons.dashboard, label: 'Dashboard', isActive: true),
+                   SidebarItem(icon: Icons.games, label: 'Games', onTap: () {
+                     Navigator.push(context, MaterialPageRoute(builder: (_) => const MemoryMatchPage()));
+                   }),
+                   SidebarItem(icon: Icons.analytics, label: 'Analytics'),
+                   SidebarItem(icon: Icons.people, label: 'Users'),
+                   SidebarItem(icon: Icons.settings, label: 'Settings'),
                   const Spacer(),
-                  _SidebarItem(icon: Icons.logout, label: 'Logout'),
-                  const SizedBox(height: 32),
+                   SidebarItem(
+                    icon: Icons.logout,
+                    label: 'Logout',
+                    onTap: () {
+                      context.read<AuthBloc>().add(LogoutRequested());
+                    },
+                  ),
                 ],
               ),
             ),
@@ -60,15 +74,15 @@ class DashboardPage extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
+                      Text(
                         'Overview',
-                        style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                        style: TextStyle(fontSize: 28.sp, fontWeight: FontWeight.bold),
                       ),
                       Row(
                         children: [
                           IconButton(onPressed: () {}, icon: const Icon(Icons.search)),
                           IconButton(onPressed: () {}, icon: const Icon(Icons.notifications_outlined)),
-                          const SizedBox(width: 16),
+                           SizedBox(width: 16.w),
                           const CircleAvatar(
                             backgroundColor: Color(0xFF6366F1),
                             child: Text('AD', style: TextStyle(color: Colors.white)),
@@ -77,7 +91,7 @@ class DashboardPage extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 32),
+                   SizedBox(height: 32.h),
                   // Stats Cards
                   BlocBuilder<DashboardBloc, DashboardState>(
                     builder: (context, state) {
@@ -87,21 +101,21 @@ class DashboardPage extends StatelessWidget {
                       if (state is DashboardLoaded) {
                         return Row(
                           children: [
-                            _StatCard(
+                            StatCard(
                               title: 'Total Users',
                               value: state.stats['Total Users'] ?? '0',
                               color: Colors.blue,
                               icon: Icons.people,
                               index: 0,
                             ),
-                            _StatCard(
+                            StatCard(
                               title: 'Revenue',
                               value: state.stats['Revenue'] ?? '0',
                               color: Colors.green,
                               icon: Icons.attach_money,
                               index: 1,
                             ),
-                            _StatCard(
+                            StatCard(
                               title: 'Active Tasks',
                               value: state.stats['Active Tasks'] ?? '0',
                               color: Colors.orange,
@@ -114,31 +128,31 @@ class DashboardPage extends StatelessWidget {
                       return const SizedBox.shrink();
                     },
                   ),
-                  const SizedBox(height: 32),
-                  const Text(
+                   SizedBox(height: 32.h),
+                   Text(
                     'Recent Activity',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold),
                   ),
-                  const SizedBox(height: 16),
+                   SizedBox(height: 16.h),
                   Expanded(
                     child: FadeInUp(
                       delay: const Duration(milliseconds: 600),
                       child: Container(
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(16.r),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.05),
-                              blurRadius: 10,
+                              blurRadius: 10.r,
                               offset: const Offset(0, 4),
                             ),
                           ],
                         ),
                         child: ListView.separated(
-                          padding: const EdgeInsets.all(16),
+                          padding:  EdgeInsets.all(16.sp),
                           itemCount: 10,
-                          separatorBuilder: (_, __) => const Divider(height: 1),
+                          separatorBuilder: (_, __) =>  Divider(height: 1.h),
                           itemBuilder: (context, index) => ListTile(
                             leading: CircleAvatar(
                               backgroundColor: Colors.grey[100],
@@ -157,105 +171,6 @@ class DashboardPage extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _SidebarItem extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final bool isActive;
-
-  const _SidebarItem({
-    required this.icon,
-    required this.label,
-    this.isActive = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      child: Container(
-        decoration: BoxDecoration(
-          color: isActive ? const Color(0xFF6366F1).withOpacity(0.1) : Colors.transparent,
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: ListTile(
-          leading: Icon(icon, color: isActive ? const Color(0xFF6366F1) : Colors.grey[400]),
-          title: Text(
-            label,
-            style: TextStyle(
-              color: isActive ? Colors.white : Colors.grey[400],
-              fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-            ),
-          ),
-          onTap: () {},
-        ),
-      ),
-    );
-  }
-}
-
-class _StatCard extends StatelessWidget {
-  final String title;
-  final String value;
-  final Color color;
-  final IconData icon;
-  final int index;
-
-  const _StatCard({
-    required this.title,
-    required this.value,
-    required this.color,
-    required this.icon,
-    required this.index,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: FadeInDown(
-        delay: Duration(milliseconds: 200 * index),
-        child: Container(
-          margin: const EdgeInsets.only(right: 16),
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(icon, color: color),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                title,
-                style: TextStyle(color: Colors.grey[600], fontSize: 14),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                value,
-                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

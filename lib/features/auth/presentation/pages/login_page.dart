@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:animate_do/animate_do.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../bloc/auth_bloc.dart';
 import '../../bloc/auth_event.dart';
 import '../../bloc/auth_state.dart';
@@ -26,7 +27,7 @@ class _LoginPageState extends State<LoginPage> {
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF00325F), Color(0xFF001A33)],
+            colors: [Color(0xFF00325F), Color(0x9900325F)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -35,7 +36,7 @@ class _LoginPageState extends State<LoginPage> {
           children: [
             // GLOBAL BACKGROUND: Lottie Animation covering the whole screen
             Positioned.fill(
-              right: 500,
+              right: 500.w,
               child: Lottie.asset(
                 'assets/lottiejson/loginanimation.json',
                 fit: BoxFit.contain,
@@ -63,20 +64,20 @@ class _LoginPageState extends State<LoginPage> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const SizedBox(height: 24),
+                            SizedBox(height: 24.h),
                             Text(
                               'Welcome Back!',
                               style: GoogleFonts.poppins(
-                                fontSize: 48,
+                                fontSize: 48.sp,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white,
                               ),
                             ),
-                            const SizedBox(height: 16),
+                            SizedBox(height: 16.h),
                             Text(
                               'Start your journey with us today.',
                               style: GoogleFonts.poppins(
-                                fontSize: 18,
+                                fontSize: 18.sp,
                                 color: Colors.white.withOpacity(0.8),
                               ),
                             ),
@@ -92,6 +93,7 @@ class _LoginPageState extends State<LoginPage> {
               child: BlocConsumer<AuthBloc, AuthState>(
                 listener: (context, state) {
                   if (state is AuthAuthenticated) {
+
                     Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(builder: (_) => const DashboardPage()),
@@ -105,12 +107,12 @@ class _LoginPageState extends State<LoginPage> {
                 builder: (context, state) {
                   return Center(
                     child: Container(
-                   decoration: BoxDecoration(
-                     color: Colors.white.withOpacity(0.7),
-                     borderRadius: BorderRadius.circular(20)
-                   ),
-                      padding: const EdgeInsets.all(20.0),
-                      constraints: const BoxConstraints(maxWidth: 500),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.7),
+                      borderRadius: BorderRadius.circular(20.r)
+                    ),
+                      padding: EdgeInsets.all(20.w),
+                      constraints: BoxConstraints(maxWidth: 500.w),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -119,18 +121,21 @@ class _LoginPageState extends State<LoginPage> {
                           FadeInDown(
                             child:  Text(
                               'Login',
-                              style: GoogleFonts.poppins(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.black),
+                              style: GoogleFonts.poppins(fontSize: 32.sp, fontWeight: FontWeight.bold, color: Colors.black),
                             ),
                           ),
-                          const SizedBox(height: 8),
+                          SizedBox(height: 8.h),
                           FadeInDown(
                             delay: const Duration(milliseconds: 200),
                             child: Text(
                               'Enter your credentials to access your account',
-                              style: GoogleFonts.poppins(color: Colors.black.withOpacity(0.7)),
+                              style: GoogleFonts.poppins(
+                                fontSize: 14.sp,
+                                color: Colors.black.withOpacity(0.7),
+                              ),
                             ),
                           ),
-                          const SizedBox(height: 48),
+                          SizedBox(height: 48.h),
                           FadeInLeft(
                             delay: const Duration(milliseconds: 400),
                             child: TextField(
@@ -139,7 +144,7 @@ class _LoginPageState extends State<LoginPage> {
                               // 👇 typing text color
                               style: GoogleFonts.poppins(
                                 color: Colors.black,
-                                fontSize: 16,
+                                fontSize: 16.sp,
                               ),
     
                               // 👇 cursor color (optional but recommended)
@@ -149,38 +154,38 @@ class _LoginPageState extends State<LoginPage> {
                                 labelText: 'Email Address',
                                 labelStyle: GoogleFonts.poppins(
                                   color: Colors.black,
-                                  fontSize: 16,
+                                  fontSize: 16.sp,
                                 ),
                                 prefixIcon: const Icon(Icons.email_outlined,   color: Colors.black,),
                                 // 👇 background color
                                 filled: true,
-                                fillColor: Color(0x3300325f),
+                                fillColor: const Color(0x3300325f),
                                 // 👇 NORMAL border (important)
                                 enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: const BorderSide(
+                                  borderRadius: BorderRadius.circular(10.r),
+                                  borderSide:  BorderSide(
                                     color: Colors.transparent,
-                                    width: 1,
+                                    width: 1.w,
                                   ),
                                 ),
                                 focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: const BorderSide(
+                                  borderRadius: BorderRadius.circular(10.r),
+                                  borderSide:  BorderSide(
                                     color: Colors.transparent,
-                                    width: 1,
+                                    width: 1.w,
                                   ),
                                 ),
                                 border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: const BorderSide(
+                                  borderRadius: BorderRadius.circular(10.r),
+                                  borderSide:  BorderSide(
                                     color: Colors.transparent,
-                                    width: 1,
+                                    width: 1.w,
                                   ),
                                 ),
                               ),
                             ),
                           ),
-                          const SizedBox(height: 24),
+                           SizedBox(height: 24.h),
                           FadeInLeft(
                             delay: const Duration(milliseconds: 600),
                             child: TextField(
@@ -190,28 +195,28 @@ class _LoginPageState extends State<LoginPage> {
                                 labelText: 'Password',
                                 labelStyle: GoogleFonts.poppins(
                                   color: Colors.black,
-                                  fontSize: 16,
+                                  fontSize: 16.sp,
                                 ),
                                 filled: true,
-                                fillColor: Color(0x3300325f),
+                                fillColor: const Color(0x3300325f),
                                 // 👇 NORMAL border (important)
                                 enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: const BorderSide(
+                                  borderRadius: BorderRadius.circular(10.r),
+                                  borderSide:  BorderSide(
                                     color: Colors.transparent,
-                                    width: 1,
+                                    width: 1.w,
                                   ),
                                 ),
 
                                 // 👇 CLICK / FOCUS border (important)
                                 focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: const BorderSide(
+                                  borderRadius: BorderRadius.circular(10.r),
+                                  borderSide:  BorderSide(
                                     color: Colors.transparent,
-                                    width: 1,
+                                    width: 1.w,
                                   ),
                                 ),
-                                prefixIcon: const Icon(Icons.lock_outline,   color: Colors.black,),
+                                prefixIcon:  Icon(Icons.lock_outline,   color: Colors.black,),
                                 suffixIcon: IconButton(
                                   icon: Icon(
                                     _obscurePassword ? Icons.visibility_off : Icons.visibility,
@@ -233,7 +238,7 @@ class _LoginPageState extends State<LoginPage> {
                               onPressed: () {},
                               child:  Text('Forgot Password?',style: GoogleFonts.poppins(
                                 color: Colors.black,
-                                height: 5
+                                height: 5.h
                               ),),
                             ),
                           ),
@@ -261,9 +266,9 @@ class _LoginPageState extends State<LoginPage> {
                                             );
                                           },
                                           child: Container(
-                                            height: 50,
+                                            height: 50.h,
                                             decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(10),
+                                              borderRadius: BorderRadius.circular(10.r),
                                               gradient: LinearGradient(
                                                 colors: isHovered
                                                     ? [Colors.black.withOpacity(0.7), Colors.black.withOpacity(0.3)]
@@ -280,7 +285,7 @@ class _LoginPageState extends State<LoginPage> {
                                               child: Text(
                                                 'Login',
                                                 style: GoogleFonts.poppins(
-                                                  fontSize: 15,
+                                                  fontSize: 15.sp,
                                                   fontWeight: FontWeight.w600,
                                                   color: Colors.white,
                                                 ),
